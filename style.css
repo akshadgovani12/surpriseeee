@@ -1,0 +1,668 @@
+/* Google Handwriting Import */
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap');
+
+/* Reset & Global */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0f0c20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 420px;
+  height: 90vh;
+  max-height: 800px;
+  position: relative;
+  background: #ffffff;
+  border-radius: 32px;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+}
+
+/* Premium Page Transitions (3D depth + Fade) */
+.page {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.92) translateY(20px);
+  transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.page.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1) translateY(0);
+}
+
+/* Universal Button Styling */
+.btn {
+  background: linear-gradient(135deg, #ff4757, #ff6b81);
+  color: white;
+  border: none;
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  border-radius: 25px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(255, 71, 87, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  margin-top: 15px;
+}
+
+.btn:hover {
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 8px 20px rgba(255, 71, 87, 0.5);
+}
+
+/* Page 1: Big Cat & Phone */
+#page1 {
+  background: repeating-linear-gradient(45deg, #ffd1dc, #ffd1dc 30px, #fffae6 30px, #fffae6 60px);
+}
+
+.stars {
+  font-size: 1.5rem;
+  animation: twinkle 1.8s infinite alternate ease-in-out;
+  margin-bottom: 5px;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.3; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1.1); }
+}
+
+.big-cat {
+  font-size: 5rem;
+  margin-bottom: 10px;
+  animation: bounce 2s infinite;
+}
+
+.phone-mockup {
+  background: #ffb6c1;
+  border-radius: 30px;
+  padding: 20px;
+  width: 220px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+  border: 4px solid #fff;
+}
+
+.notification-banner {
+  background: #fff;
+  padding: 10px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.envelope-icon {
+  font-size: 3.5rem;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+/* Page 2: Card Selector */
+#page2 { background: #ffe4e1; }
+
+.p2-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  width: 100%;
+  padding: 18px;
+  border-radius: 18px;
+  margin: 10px 0;
+  position: relative;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(255,255,255,0.9);
+  font-weight: bold;
+  color: #444;
+}
+
+.p2-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px dashed #bbb;
+}
+
+.p2-small-btn {
+  background: #ffb6c1;
+  padding: 12px 24px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  color: #fff;
+  display: inline-block;
+  margin-top: 15px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+/* Page 3: Knock Knock & Large Choice Boxes */
+#page3 { background: #e0f7fa; }
+
+.handwriting {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 2.2rem;
+  color: #00838f;
+  margin-bottom: 10px;
+}
+
+.cartoon-door {
+  width: 100px;
+  height: 150px;
+  background: #e53935;
+  border-radius: 8px 8px 0 0;
+  border: 4px solid #b71c1c;
+  position: relative;
+  margin: 15px 0;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.door-knob {
+  width: 12px;
+  height: 12px;
+  background: #ffd700;
+  border-radius: 50%;
+  position: absolute;
+  right: 12px;
+  top: 50%;
+}
+
+.choice-box-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 15px;
+  width: 100%;
+}
+
+.choice-box {
+  width: 85%;
+  max-width: 320px;
+  padding: 16px 20px;
+  font-size: 1.2rem;
+  font-weight: bold;
+  border-radius: 16px;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.choice-box:hover, .choice-box:active {
+  transform: scale(1.04);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.box-yellow { 
+  background-color: #fff59d; 
+  color: #f57f17; 
+  border: 2px solid #ffd54f;
+}
+
+.box-white { 
+  background-color: #ffffff; 
+  color: #d32f2f; 
+  border: 2px solid #ef5350; 
+}
+
+/* Page 4: Styled Card Input + Floating Transparent Hearts */
+#page4 {
+  background: linear-gradient(135deg, #fce4ec, #f3e5f5);
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.nickname-card {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 30px 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  width: 100%;
+}
+
+.p4-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #8e24aa;
+  margin-bottom: 10px;
+}
+
+.nickname-input {
+  padding: 12px 16px;
+  border: 2px solid #ce93d8;
+  border-radius: 20px;
+  font-size: 1rem;
+  text-align: center;
+  margin: 15px 0;
+  outline: none;
+  width: 85%;
+  transition: border-color 0.3s;
+}
+
+.nickname-input:focus { border-color: #ab47bc; }
+.error-msg { color: #ff5252; font-size: 0.85rem; height: 20px; }
+
+#heartContainer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.floating-heart {
+  position: absolute;
+  bottom: -40px;
+  font-size: 1.5rem;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 99;
+  animation: floatUp 2.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+  filter: drop-shadow(0 2px 5px rgba(255, 105, 180, 0.5));
+}
+
+@keyframes floatUp {
+  0% { 
+    transform: translateY(0) scale(0.6) rotate(0deg);
+    opacity: 0.9; 
+  }
+  50% { opacity: 1; }
+  100% { 
+    transform: translateY(-650px) scale(1.6) rotate(25deg);
+    opacity: 0; 
+  }
+}
+
+/* Page 5: Notebook with Staggered Line Animation */
+#page5 {
+  background: #fff;
+  background-image: linear-gradient(#e8e8e8 1px, transparent 1px);
+  background-size: 100% 30px;
+  line-height: 30px;
+  text-align: left;
+  padding: 30px 24px;
+}
+
+.notebook-content { font-family: 'Caveat', cursive, sans-serif; font-size: 1.35rem; color: #2c3e50; }
+
+.line-animated {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.page.active .line-animated:nth-child(1) { transition-delay: 0.2s; opacity: 1; transform: translateY(0); }
+.page.active .line-animated:nth-child(2) { transition-delay: 0.6s; opacity: 1; transform: translateY(0); }
+.page.active .line-animated:nth-child(3) { transition-delay: 1.0s; opacity: 1; transform: translateY(0); }
+.page.active .line-animated:nth-child(4) { transition-delay: 1.4s; opacity: 1; transform: translateY(0); }
+.page.active .line-animated:nth-child(5) { transition-delay: 1.8s; opacity: 1; transform: translateY(0); }
+.page.active .line-animated:nth-child(6) { transition-delay: 2.2s; opacity: 1; transform: translateY(0); }
+
+/* Page 6: Dusty Glass Scratch */
+#page6 { background: #efebe9; }
+
+.scratch-container {
+  position: relative;
+  width: 280px;
+  height: 180px;
+  margin: 15px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.12);
+}
+
+.scratch-secret {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #fff;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: #333;
+}
+
+canvas#scratchCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+}
+
+/* Page 7: Qualities Swiper with Large 240px Images */
+#page7 { background: #f3e5f5; }
+
+.qualities-title {
+  font-family: 'Caveat', cursive, sans-serif;
+  font-size: 2.5rem;
+  color: #6a1b9a;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+}
+
+.card-slider {
+  width: 100%;
+  max-width: 380px;
+  height: 330px;
+  margin: 0 auto;
+  overflow: hidden;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.card-slider:active { cursor: grabbing; }
+
+.slider-track {
+  display: flex;
+  width: 100%;
+  transition: transform 0.35s ease-out;
+  will-change: transform;
+}
+
+.slide {
+  min-width: 100%;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.quality-img {
+  width: 240px;
+  height: 240px;
+  border: 6px solid #ffffff;
+  border-radius: 28px;
+  object-fit: cover;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+  margin-bottom: 12px;
+  pointer-events: none;
+}
+
+.slide h4 {
+  font-size: 1.3rem;
+  color: #4a148c;
+  margin: 0;
+  font-weight: 600;
+}
+
+.slider-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  justify-content: center;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  background: #d1c4e9;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #ab47bc;
+  width: 22px;
+  border-radius: 10px;
+}
+
+/* Page 8: Stylized Realistic Certificate Award */
+#page8 { 
+  background: #f4f6f0; 
+  padding: 16px;
+}
+
+.certificate {
+  background: #fffdf5;
+  width: 100%;
+  max-width: 370px;
+  border-radius: 12px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+  padding: 8px;
+}
+
+.cert-outer-border {
+  border: 4px double #b8860b;
+  padding: 6px;
+  border-radius: 8px;
+}
+
+.cert-inner-border {
+  border: 1px solid #d4af37;
+  padding: 18px 14px;
+  border-radius: 4px;
+  background-image: radial-gradient(circle at center, #ffffff 60%, #fffdf0 100%);
+  position: relative;
+}
+
+.cert-header {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #8b6508;
+  font-weight: bold;
+}
+
+.cert-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1b4332;
+  margin: 4px 0;
+  letter-spacing: 1px;
+}
+
+.cert-subtitle {
+  font-size: 0.62rem;
+  color: #777;
+  letter-spacing: 1.5px;
+  margin-top: 6px;
+}
+
+.cert-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-style: italic;
+  font-weight: bold;
+  color: #2d6a4f;
+  margin: 6px 0 2px 0;
+}
+
+.cert-divider {
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  margin: 6px auto;
+}
+
+.cert-body {
+  font-size: 0.72rem;
+  color: #444;
+  line-height: 1.45;
+  margin: 10px 0;
+}
+
+.cert-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 15px;
+  padding: 0 10px;
+}
+
+.cert-signature {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.sig-line {
+  width: 100px;
+  height: 1px;
+  background: #888;
+  margin-bottom: 4px;
+}
+
+.sig-label {
+  font-size: 0.6rem;
+  color: #666;
+  font-style: italic;
+}
+
+.cert-seal-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.seal-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.seal-text {
+  font-size: 0.55rem;
+  font-weight: bold;
+  color: #b8860b;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Page 9: Clean 4-Corner Arrow Diagram */
+#page9 {
+  background: repeating-linear-gradient(0deg, #fce4ec, #fce4ec 20px, #ffffff 20px, #ffffff 40px);
+}
+
+.diagram-container {
+  position: relative;
+  width: 320px;
+  height: 310px;
+  margin: 15px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.center-cat {
+  width: 85px;
+  height: 85px;
+  background: #ff80ab;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  box-shadow: 0 8px 18px rgba(255, 128, 171, 0.45);
+  z-index: 2;
+  border: 4px solid #ffffff;
+}
+
+.diagram-item {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1;
+}
+
+.pos-top-left     { top: 5px;   left: 0px;  align-items: flex-start; }
+.pos-top-right    { top: 5px;   right: 0px; align-items: flex-end; }
+.pos-bottom-left  { bottom: 5px; left: 0px;  align-items: flex-start; }
+.pos-bottom-right { bottom: 5px; right: 0px; align-items: flex-end; }
+
+.arrow-label {
+  font-size: 0.78rem;
+  background: #ffffff;
+  color: #4a148c;
+  padding: 6px 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  font-weight: bold;
+  border: 1px solid #e1bee7;
+  white-space: nowrap;
+}
+
+.arrow-pointer {
+  font-size: 1.4rem;
+  color: #ab47bc;
+  font-weight: bold;
+  line-height: 1;
+  margin: 2px 10px;
+  animation: pulseArrow 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulseArrow {
+  0%   { transform: scale(0.9); opacity: 0.7; }
+  100% { transform: scale(1.2); opacity: 1; }
+}
+
+/* Page 10: Final Letter & Giant Bouquet */
+#page10 { background: #e8f5e9; }
+
+.letter-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 16px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #333;
+  text-align: left;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.giant-bouquet {
+  font-size: 5.5rem;
+  margin-top: 10px;
+  animation: pulse 2s infinite ease-in-out;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.12); }
+  100% { transform: scale(1); }
+}

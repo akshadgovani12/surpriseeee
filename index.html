@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Friendship Day, Aalia! 💖</title>
+  <!-- Google Handwriting & Serif Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- PAGE 1: Big Cat Notification -->
+  <div class="page active" id="page1">
+    <div class="stars">✨ 🌟 ✨</div>
+    <div class="big-cat">🐱</div>
+    <div class="phone-mockup">
+      <div class="notification-banner">You have a new notification!</div>
+      <div class="envelope-icon" onclick="goToPage(2)">✉️</div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: Selector Cards -->
+  <div class="page" id="page2">
+    <div class="p2-card">
+      <div class="p2-tape"></div>
+      FOR YOU NOW<br><small>1 unopened message</small>
+    </div>
+    <div class="p2-card">
+      <div class="p2-tape"></div>
+      FOR YOU NOW<br><small>actually... it's more than a message.</small>
+    </div>
+    <div class="p2-small-btn" onclick="goToPage(3)">
+      💖 Open it
+    </div>
+  </div>
+
+  <!-- PAGE 3: Knock Knock -->
+  <div class="page" id="page3">
+    <div class="handwriting">Knock Knock...</div>
+    <div class="cartoon-door">
+      <div class="door-knob"></div>
+    </div>
+    <p style="font-size: 0.8rem; font-weight: bold; color: #555; margin-bottom: 10px;">YOU HAVE TO KEEP GOING UNTIL THE END</p>
+    <div class="choice-box-container">
+      <div class="choice-box box-white">Absolute Not Fine</div>
+      <div class="choice-box box-yellow" onclick="goToPage(4)">🫂 Fine</div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: Premium Nickname Input -->
+  <div class="page" id="page4">
+    <div class="nickname-card">
+      <div class="p4-title">Who is reading this? ✨</div>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 10px;">Enter your nickname to unlock</p>
+      <input type="text" id="nicknameInput" class="nickname-input" placeholder="Enter nickname...">
+      <div class="error-msg" id="errorMsg"></div>
+      <button class="btn" onclick="validateNickname()">Unlock ✨</button>
+    </div>
+    <div id="heartContainer"></div>
+  </div>
+
+  <!-- PAGE 5: Notebook Note with Line-by-Line Reveal -->
+  <div class="page" id="page5">
+    <div class="notebook-content">
+      <p class="line-animated"><strong>Dear Aalia, 💖</strong></p>
+      <p class="line-animated">Happy Friendship Day! Thank you for being such an amazing friend</p>
+      <p class="line-animated">and for filling my life with happiness, laughter,</p>
+      <p class="line-animated">and unforgettable memories. I'm really lucky to have a bestie like you.</p>
+      <p class="line-animated">Wishing you endless smiles and happiness. Stay awesome!</p>
+      <p class="line-animated"><strong>Happy Friendship Day! ❤️🌸</strong></p>
+    </div>
+    <button class="btn" onclick="goToPage(6)">Next ➔</button>
+  </div>
+
+  <!-- PAGE 6: Dusty Glass Clean -->
+  <div class="page" id="page6">
+    <p class="handwriting" style="font-size: 1.4rem; color: #5d4037;">🙌 Rub the dusty glass clean</p>
+    <div class="scratch-container">
+      <div class="scratch-secret">
+        <p><strong>Dear Aalia, 💖</strong><br><br>You have a beautiful heart and the sweetest smile. Stay happy, keep shining, and never change who you are. You're truly amazing. ❤️</p>
+      </div>
+      <canvas id="scratchCanvas" width="280" height="180"></canvas>
+    </div>
+    <button class="btn" id="p6NextBtn" style="display: none;" onclick="goToPage(7)">Next ➔</button>
+  </div>
+
+  <!-- PAGE 7: Qualities Slider -->
+  <div class="page" id="page7">
+    <h3 class="qualities-title">Here are your qualities</h3>
+    
+    <div class="card-slider" id="cardSlider">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide">
+          <img src="1.jpg" alt="Quality 1" class="quality-img">
+          <h4>Pure Gold Heart</h4>
+        </div>
+        <div class="slide">
+          <img src="2.jpg" alt="Quality 2" class="quality-img">
+          <h4>Always Shining</h4>
+        </div>
+        <div class="slide">
+          <img src="3.jpg" alt="Quality 3" class="quality-img">
+          <h4>Laugh Generator</h4>
+        </div>
+        <div class="slide">
+          <img src="4.jpg" alt="Quality 4" class="quality-img">
+          <h4>Super Supportive</h4>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigation Dots -->
+    <div class="slider-nav">
+      <div class="dot active" onclick="setSlide(0)"></div>
+      <div class="dot" onclick="setSlide(1)"></div>
+      <div class="dot" onclick="setSlide(2)"></div>
+      <div class="dot" onclick="setSlide(3)"></div>
+    </div>
+
+    <button class="btn" onclick="goToPage(8)">Next ➔</button>
+  </div>
+
+  <!-- PAGE 8: Stylized Realistic Certificate Award -->
+  <div class="page" id="page8">
+    <div class="certificate">
+      <div class="cert-outer-border">
+        <div class="cert-inner-border">
+          <div class="cert-header">Certificate of Special Recognition</div>
+          <div class="cert-title">LIFETIME BESTIE AWARD</div>
+          <div class="cert-subtitle">PROUDLY PRESENTED TO</div>
+          <div class="cert-name">Aalia Kamaal</div>
+          <div class="cert-divider"></div>
+          <p class="cert-body">
+            This certificate is officially conferred upon <strong>Aalia</strong> for bringing endless laughter, secret keeping, and pure joy into my life. Your unmatched kindness and incredible support make you truly one-of-a-kind.
+          </p>
+          <div class="cert-footer">
+            <div class="cert-signature">
+              <span class="sig-line"></span>
+              <span class="sig-label">Official Seal & Signature</span>
+            </div>
+            <div class="cert-seal-badge">
+              <span class="seal-icon">🎖️</span>
+              <span class="seal-text">BEST FRIEND</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn" onclick="goToPage(9)">Next ➔</button>
+  </div>
+
+  <!-- PAGE 9: Structured Animated Arrow Diagram -->
+  <div class="page" id="page9">
+    <h2 class="handwriting" style="font-size: 2.2rem; color: #d81b60; margin-bottom: 5px;">YOU ARE MY</h2>
+    <div class="diagram-container">
+      <div class="center-cat">🐱</div>
+
+      <!-- Top Left -->
+      <div class="diagram-item pos-top-left">
+        <span class="arrow-label">Google Maps 🗺️</span>
+        <div class="arrow-pointer">↘</div>
+      </div>
+
+      <!-- Top Right -->
+      <div class="diagram-item pos-top-right">
+        <span class="arrow-label">Crybaby 🥺</span>
+        <div class="arrow-pointer">↙</div>
+      </div>
+
+      <!-- Bottom Left -->
+      <div class="diagram-item pos-bottom-left">
+        <div class="arrow-pointer">↗</div>
+        <span class="arrow-label">Bestie by choice 💖</span>
+      </div>
+
+      <!-- Bottom Right -->
+      <div class="diagram-item pos-bottom-right">
+        <div class="arrow-pointer">↖</div>
+        <span class="arrow-label">Entertainment source 🎉</span>
+      </div>
+    </div>
+    <button class="btn" id="p9NextBtn" style="opacity: 0; pointer-events: none; transition: opacity 0.5s;" onclick="goToPage(10)">Next ➔</button>
+  </div>
+
+  <!-- PAGE 10: Final Letter & Giant Bouquet -->
+  <div class="page" id="page10">
+    <div class="letter-card">
+      <p style="text-align: center; margin-bottom: 8px;"><strong>Happy Friendship Day to My Forever Bestie ❤️</strong></p>
+      <p>I am so grateful to have you in my life, Aalia. Thank you for always being the wonderful person you are. Your kindness, care, and beautiful heart make every moment brighter, and your smile has a way of making even ordinary days feel special. I'm truly lucky to call you my best friend. No matter where life takes us, I hope our friendship always stays this strong. Wishing you endless happiness, success, and countless reasons to smile. Happy Friendship Day, my forever bestie! 💖🌸</p>
+    </div>
+    <div class="giant-bouquet">💐</div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
